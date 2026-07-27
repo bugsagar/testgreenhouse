@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fresh Nadan Inji - Greenhouse</title>
+
+<!-- Fonts: Satoshi (via Fontshare) + Plus Jakarta Sans / Manrope / DM Sans (Google Fonts) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,600&family=Manrope:wght@400;500;600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          forest: {
+            deepest: '#003B22',
+            deep: '#005232',
+            green: '#005D31',
+            dark: '#022C22',
+          },
+          cream: '#FAF9F7',
+          peach: '#FFF0E7',
+        },
+        fontFamily: {
+          satoshi: ['Satoshi', 'sans-serif'],
+          jakarta: ['"Plus Jakarta Sans"', 'sans-serif'],
+          manrope: ['Manrope', 'sans-serif'],
+          dmsans: ['"DM Sans"', 'sans-serif'],
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { background:#FAF9F7; }
+  .card-hover { transition: transform .35s ease, box-shadow .35s ease; }
+  .card-hover:hover { transform: translateY(-6px); box-shadow: 0 18px 30px -12px rgba(0,59,34,0.25); }
+  .btn-pop { transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease; }
+  .btn-pop:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -8px rgba(0,59,34,0.3); }
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content:''; position:absolute; left:0; bottom:-6px; height:2px; width:0%;
+    background:#003B22; transition: width .25s ease;
+  }
+  .nav-link:hover::after { width:100%; }
+  ::selection { background:#AAF771; color:#003B22; }
+  
+  /* Horizontal scroll hiding scrollbar */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  
+  .zoom-img { transition: transform 0.5s ease; }
+  .zoom-container:hover .zoom-img { transform: scale(1.05); }
+  
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+
+<body class="text-forest-dark antialiased">
+
+  <!-- ============ NAV (White Background) ============ -->
+  <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-black/5 w-full">
+    <div class="max-w-[1280px] mx-auto flex items-center justify-between gap-8 px-5 py-4">
+      <div class="flex items-center gap-10 flex-1">
+        <a href="index.html" class="font-jakarta font-bold text-forest-deepest text-2xl tracking-tight shrink-0">Greenhouse</a>
+
+        <div class="hidden md:flex items-center bg-[#F4F3F1] rounded-full px-5 py-2.5 w-full max-w-[384px] shadow-inner border border-black/5">
+          <svg class="w-4 h-4 mr-2 text-[#555F72]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+          <input type="text" placeholder="Search fresh harvests..."
+                 class="bg-transparent outline-none text-sm text-[#555F72] w-full font-manrope placeholder:text-[#555F72]" />
+        </div>
+
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="index.html#fresh-picks" class="nav-link font-jakarta font-semibold text-forest-deepest text-base pb-1.5">Fresh Picks</a>
+          <a href="index.html#farmers" class="nav-link font-satoshi font-bold text-forest-deepest text-base pb-1.5">Our Farmers</a>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-6 shrink-0">
+        <button class="btn-pop bg-forest-deep text-white font-manrope font-semibold text-sm px-6 py-2.5 rounded-full whitespace-nowrap">
+          List Your Produce
+        </button>
+        <div class="w-8 h-8 rounded-full bg-forest-deep/10 border border-forest-deep/20 flex items-center justify-center overflow-hidden">
+          <img src="https://www.figma.com/api/mcp/asset/af8e4635-6ca3-4036-a7af-dea639cb7277" class="w-full h-full object-cover" alt="Account" />
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ BREADCRUMB ============ -->
+  <div class="max-w-[1280px] mx-auto px-5 py-6">
+    <div class="flex items-center gap-2 font-manrope text-sm text-[#71717A]">
+      <a href="index.html" class="hover:text-forest-deepest transition-colors">Home</a>
+      <span>/</span>
+      <a href="index.html#fresh-picks" class="hover:text-forest-deepest transition-colors">Fresh Picks</a>
+      <span>/</span>
+      <span class="text-forest-deepest font-semibold">Fresh Nadan Inji</span>
+    </div>
+  </div>
+
+  <!-- ============ PRODUCT HERO ============ -->
+  <section class="max-w-[1280px] mx-auto px-5 pb-16 lg:pb-24 fade-in">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-16">
+      
+      <!-- Left: Images -->
+      <div class="flex flex-col gap-4">
+        <!-- Main Image -->
+        <div class="w-full aspect-[4/3] rounded-3xl overflow-hidden zoom-container bg-white shadow-sm border border-black/5 relative" id="main-img-container">
+          <img src="assets/product1.png" alt="Fresh Nadan Inji" id="main-image" class="w-full h-full object-contain zoom-img p-4" />
+          <span class="absolute top-4 left-4 bg-[#F0701E] text-white font-satoshi font-bold text-sm px-4 py-2 rounded-2xl shadow-lg">20% OFF</span>
+        </div>
+        <!-- Thumbnails -->
+        <div class="grid grid-cols-4 gap-4">
+          <button class="aspect-square rounded-2xl overflow-hidden border-2 border-forest-deep bg-white thumb-btn" data-src="assets/product1.png">
+            <img src="assets/product1.png" class="w-full h-full object-cover" alt="Thumb 1">
+          </button>
+          <button class="aspect-square rounded-2xl overflow-hidden border-2 border-transparent bg-white opacity-60 hover:opacity-100 transition thumb-btn" data-src="assets/product2.png">
+            <img src="assets/product2.png" class="w-full h-full object-cover" alt="Thumb 2">
+          </button>
+          <button class="aspect-square rounded-2xl overflow-hidden border-2 border-transparent bg-white opacity-60 hover:opacity-100 transition thumb-btn" data-src="assets/product3.png">
+            <img src="assets/product3.png" class="w-full h-full object-cover" alt="Thumb 3">
+          </button>
+          <button class="aspect-square rounded-2xl overflow-hidden border-2 border-transparent bg-[#F4F3F1] opacity-60 hover:opacity-100 transition flex items-center justify-center thumb-btn" data-src="assets/product1.png">
+            <svg class="w-8 h-8 text-forest-deepest" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Details -->
+      <div class="flex flex-col">
+        <!-- Farmer Info -->
+        <div class="flex items-center gap-3 mb-6">
+          <img src="https://www.figma.com/api/mcp/asset/182058f8-71eb-4780-831d-8a3392275d44" class="w-10 h-10 rounded-full object-cover shadow-sm" alt="Santhosh Kumar" />
+          <div>
+            <p class="font-manrope text-sm text-[#71717A]">Farmed by <span class="text-forest-deepest font-bold">Santhosh Kumar</span></p>
+            <div class="flex items-center gap-2 text-xs font-satoshi font-medium mt-0.5">
+              <span class="flex items-center gap-1 text-[#005D31]">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                Verified Organic
+              </span>
+              <span class="text-[#A3A3A3]">&bull;</span>
+              <span class="text-[#71717A]">Wayanad, Kerala</span>
+              <span class="text-[#A3A3A3]">&bull;</span>
+              <span class="text-[#F0701E] flex items-center gap-1">★ 4.9</span>
+            </div>
+          </div>
+        </div>
+
+        <h1 class="font-satoshi font-bold text-4xl lg:text-[44px] text-forest-deepest leading-[1.1] tracking-tight mb-4">
+          Fresh Nadan Inji
+        </h1>
+
+        <!-- Price -->
+        <div class="flex items-end gap-3 mb-8">
+          <span class="font-satoshi font-black text-4xl text-forest-deepest">₹200</span>
+          <span class="font-satoshi font-bold text-2xl text-[#A3A3A3] line-through mb-1">₹300</span>
+          <span class="font-manrope text-sm text-[#71717A] mb-2 ml-1">/ 500g</span>
+        </div>
+
+        <!-- Specs Grid -->
+        <div class="grid grid-cols-2 gap-4 mb-8 bg-white p-5 rounded-2xl shadow-sm border border-black/5">
+          <div>
+            <p class="font-manrope text-xs text-[#71717A] uppercase tracking-wider mb-1">Harvest</p>
+            <p class="font-satoshi font-bold text-forest-deepest text-base">Tomorrow Morning</p>
+          </div>
+          <div>
+            <p class="font-manrope text-xs text-[#71717A] uppercase tracking-wider mb-1">Delivery</p>
+            <p class="font-satoshi font-bold text-forest-deepest text-base">Friday</p>
+          </div>
+        </div>
+
+        <!-- Urgency / Stock -->
+        <div class="flex items-center gap-3 bg-[#FFF0E7] text-[#F0701E] px-4 py-3 rounded-xl mb-8 border border-[#F0701E]/20">
+          <span class="text-xl">🔥</span>
+          <p class="font-satoshi font-bold text-sm">56 reservations remaining. Closing in 18 hours.</p>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex flex-col sm:flex-row items-center gap-4 mb-8">
+          <!-- Quantity -->
+          <div class="flex items-center bg-white border border-black/10 rounded-full overflow-hidden shadow-sm h-[56px] w-full sm:w-auto">
+            <button id="qty-minus" class="w-14 h-full flex items-center justify-center text-forest-deepest hover:bg-[#F4F3F1] transition text-xl font-bold">−</button>
+            <input type="text" id="qty-input" value="1" class="w-12 h-full text-center font-satoshi font-bold text-forest-deepest outline-none bg-transparent" readonly />
+            <button id="qty-plus" class="w-14 h-full flex items-center justify-center text-forest-deepest hover:bg-[#F4F3F1] transition text-xl font-bold">+</button>
+          </div>
+          
+          <!-- Reserve Btn -->
+          <button class="btn-pop flex-1 w-full bg-forest-deep text-white font-manrope font-bold text-lg h-[56px] rounded-full shadow-lg shadow-forest-deep/30 flex items-center justify-center gap-2">
+            Reserve Now
+          </button>
+          
+          <!-- Save Btn -->
+          <button class="btn-pop w-[56px] h-[56px] shrink-0 bg-white border border-black/10 rounded-full flex items-center justify-center text-forest-deepest shadow-sm hover:text-[#F0701E] hover:border-[#F0701E]/30 transition group">
+            <svg class="w-6 h-6 group-hover:fill-current" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+          </button>
+        </div>
+        
+        <!-- Trust labels -->
+        <div class="flex flex-wrap gap-3">
+          <div class="flex items-center gap-2 bg-[#E6F3E6] text-forest-green px-3 py-1.5 rounded-lg text-xs font-manrope font-semibold">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Delivered Fresh
+          </div>
+          <div class="flex items-center gap-2 bg-[#E6F3E6] text-forest-green px-3 py-1.5 rounded-lg text-xs font-manrope font-semibold">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> No Cold Storage
+          </div>
+          <div class="flex items-center gap-2 bg-[#E6F3E6] text-forest-green px-3 py-1.5 rounded-lg text-xs font-manrope font-semibold">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Direct From Farmer
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHY PRE-ORDER? ============ -->
+  <section class="max-w-[1280px] mx-auto px-5 py-12 fade-in">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="bg-[#CCE59D] rounded-3xl p-6 flex flex-col items-center text-center gap-3 card-hover shadow-sm">
+        <span class="text-3xl">🌱</span>
+        <p class="font-satoshi font-bold text-forest-deepest text-[15px] leading-snug">Harvested after orders close</p>
+      </div>
+      <div class="bg-[#CCE59D] rounded-3xl p-6 flex flex-col items-center text-center gap-3 card-hover shadow-sm">
+        <span class="text-3xl">🚜</span>
+        <p class="font-satoshi font-bold text-forest-deepest text-[15px] leading-snug">Supports local farmers directly</p>
+      </div>
+      <div class="bg-[#CCE59D] rounded-3xl p-6 flex flex-col items-center text-center gap-3 card-hover shadow-sm">
+        <span class="text-3xl">♻</span>
+        <p class="font-satoshi font-bold text-forest-deepest text-[15px] leading-snug">Significantly reduces food waste</p>
+      </div>
+      <div class="bg-[#CCE59D] rounded-3xl p-6 flex flex-col items-center text-center gap-3 card-hover shadow-sm">
+        <span class="text-3xl">🥬</span>
+        <p class="font-satoshi font-bold text-forest-deepest text-[15px] leading-snug">Maximum freshness guaranteed</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ THIS WEEK'S HARVEST ============ -->
+  <section class="bg-white py-16 lg:py-24 fade-in">
+    <div class="max-w-[1280px] mx-auto px-5">
+      <div class="text-center mb-10">
+        <h2 class="font-jakarta font-bold text-forest-deepest text-3xl md:text-[36px] mb-2">This Week's Harvest</h2>
+        <p class="font-manrope text-[#71717A] text-lg">Included in the Wayanad community shipment</p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-4">
+        <!-- Pills -->
+        <div class="flex items-center gap-2 bg-[#F4F3F1] border border-black/5 px-5 py-3 rounded-full text-forest-deepest font-satoshi font-semibold card-hover cursor-pointer">
+          <span class="text-xl">🍅</span> Tomato
+        </div>
+        <div class="flex items-center gap-2 bg-[#F4F3F1] border border-black/5 px-5 py-3 rounded-full text-forest-deepest font-satoshi font-semibold card-hover cursor-pointer">
+          <span class="text-xl">🥕</span> Carrot
+        </div>
+        <div class="flex items-center gap-2 bg-[#F4F3F1] border border-black/5 px-5 py-3 rounded-full text-forest-deepest font-satoshi font-semibold card-hover cursor-pointer">
+          <span class="text-xl">🫘</span> Beans
+        </div>
+        <div class="flex items-center gap-2 bg-[#F4F3F1] border border-black/5 px-5 py-3 rounded-full text-forest-deepest font-satoshi font-semibold card-hover cursor-pointer">
+          <span class="text-xl">🥬</span> Spinach
+        </div>
+        <div class="flex items-center gap-2 bg-[#F4F3F1] border border-black/5 px-5 py-3 rounded-full text-forest-deepest font-satoshi font-semibold card-hover cursor-pointer">
+          <span class="text-xl">🧅</span> Beetroot
+        </div>
+        <div class="flex items-center gap-2 bg-[#F4F3F1] border border-black/5 px-5 py-3 rounded-full text-forest-deepest font-satoshi font-semibold card-hover cursor-pointer">
+          <span class="text-xl">🥒</span> Okra
+        </div>
+        <div class="flex items-center gap-2 bg-[#F4F3F1] border border-black/5 px-5 py-3 rounded-full text-forest-deepest font-satoshi font-semibold card-hover cursor-pointer">
+          <span class="text-xl">🎃</span> Pumpkin
+        </div>
+        <div class="flex items-center gap-2 bg-[#F4F3F1] border border-black/5 px-5 py-3 rounded-full text-forest-deepest font-satoshi font-semibold card-hover cursor-pointer">
+          <span class="text-xl">🥦</span> Cabbage
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ADD MORE FROM THIS FARMER ============ -->
+  <section class="max-w-[1536px] mx-auto px-5 py-16 lg:py-24 fade-in">
+    <div class="flex items-center justify-between mb-10 max-w-[1280px] mx-auto">
+      <h2 class="font-jakarta font-bold text-forest-deepest text-2xl md:text-3xl">Add More From Santhosh</h2>
+      <div class="flex gap-2">
+        <button class="w-10 h-10 rounded-full bg-white border border-black/10 flex items-center justify-center text-forest-deepest hover:bg-forest-deepest hover:text-white transition shadow-sm"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg></button>
+        <button class="w-10 h-10 rounded-full bg-white border border-black/10 flex items-center justify-center text-forest-deepest hover:bg-forest-deepest hover:text-white transition shadow-sm"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></button>
+      </div>
+    </div>
+
+    <!-- Scroll container -->
+    <div class="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-8 no-scrollbar max-w-[1280px] mx-auto">
+      
+      <!-- Cross-sell Card 1 -->
+      <div class="snap-start shrink-0 w-[240px] bg-white rounded-2xl p-3 shadow-sm border border-black/5 card-hover flex flex-col">
+        <div class="w-full h-[180px] rounded-xl bg-[#F6F6F6] mb-4 flex items-center justify-center p-2 overflow-hidden">
+          <img src="assets/product2.png" class="object-contain max-h-full mix-blend-multiply" alt="Mushroom">
+        </div>
+        <h3 class="font-satoshi font-bold text-forest-deepest text-lg mb-1">Fresh Mushroom</h3>
+        <p class="font-satoshi font-black text-forest-deepest mb-3">₹ 250</p>
+        <div class="mt-auto flex items-center justify-between gap-2">
+          <div class="flex items-center bg-[#F4F3F1] rounded-full h-[40px] flex-1">
+            <button class="w-8 h-full flex items-center justify-center font-bold text-forest-deepest">−</button>
+            <input type="text" value="1" class="w-full text-center bg-transparent font-satoshi font-bold text-sm outline-none" readonly>
+            <button class="w-8 h-full flex items-center justify-center font-bold text-forest-deepest">+</button>
+          </div>
+          <button class="w-[40px] h-[40px] shrink-0 bg-forest-deep rounded-full flex items-center justify-center text-white btn-pop shadow-md shadow-forest-deep/20">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Cross-sell Card 2 -->
+      <div class="snap-start shrink-0 w-[240px] bg-white rounded-2xl p-3 shadow-sm border border-black/5 card-hover flex flex-col">
+        <div class="w-full h-[180px] rounded-xl bg-[#F6F6F6] mb-4 flex items-center justify-center p-2 overflow-hidden">
+          <img src="assets/product3.png" class="object-contain max-h-full mix-blend-multiply" alt="Tomatoes">
+        </div>
+        <h3 class="font-satoshi font-bold text-forest-deepest text-lg mb-1">Organic Tomatoes</h3>
+        <p class="font-satoshi font-black text-forest-deepest mb-3">₹ 150</p>
+        <div class="mt-auto flex items-center justify-between gap-2">
+          <div class="flex items-center bg-[#F4F3F1] rounded-full h-[40px] flex-1">
+            <button class="w-8 h-full flex items-center justify-center font-bold text-forest-deepest">−</button>
+            <input type="text" value="1" class="w-full text-center bg-transparent font-satoshi font-bold text-sm outline-none" readonly>
+            <button class="w-8 h-full flex items-center justify-center font-bold text-forest-deepest">+</button>
+          </div>
+          <button class="w-[40px] h-[40px] shrink-0 bg-forest-deep rounded-full flex items-center justify-center text-white btn-pop shadow-md shadow-forest-deep/20">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Add more placeholders if needed... -->
+       <!-- Cross-sell Card 3 -->
+       <div class="snap-start shrink-0 w-[240px] bg-white rounded-2xl p-3 shadow-sm border border-black/5 card-hover flex flex-col">
+        <div class="w-full h-[180px] rounded-xl bg-[#F6F6F6] mb-4 flex items-center justify-center p-2 text-[80px]">
+          🥕
+        </div>
+        <h3 class="font-satoshi font-bold text-forest-deepest text-lg mb-1">Fresh Carrots</h3>
+        <p class="font-satoshi font-black text-forest-deepest mb-3">₹ 120</p>
+        <div class="mt-auto flex items-center justify-between gap-2">
+          <div class="flex items-center bg-[#F4F3F1] rounded-full h-[40px] flex-1">
+            <button class="w-8 h-full flex items-center justify-center font-bold text-forest-deepest">−</button>
+            <input type="text" value="1" class="w-full text-center bg-transparent font-satoshi font-bold text-sm outline-none" readonly>
+            <button class="w-8 h-full flex items-center justify-center font-bold text-forest-deepest">+</button>
+          </div>
+          <button class="w-[40px] h-[40px] shrink-0 bg-forest-deep rounded-full flex items-center justify-center text-white btn-pop shadow-md shadow-forest-deep/20">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          </button>
+        </div>
+      </div>
+      
+       <!-- Cross-sell Card 4 -->
+       <div class="snap-start shrink-0 w-[240px] bg-white rounded-2xl p-3 shadow-sm border border-black/5 card-hover flex flex-col">
+        <div class="w-full h-[180px] rounded-xl bg-[#F6F6F6] mb-4 flex items-center justify-center p-2 text-[80px]">
+          🥚
+        </div>
+        <h3 class="font-satoshi font-bold text-forest-deepest text-lg mb-1">Free Range Eggs</h3>
+        <p class="font-satoshi font-black text-forest-deepest mb-3">₹ 280</p>
+        <div class="mt-auto flex items-center justify-between gap-2">
+          <div class="flex items-center bg-[#F4F3F1] rounded-full h-[40px] flex-1">
+            <button class="w-8 h-full flex items-center justify-center font-bold text-forest-deepest">−</button>
+            <input type="text" value="1" class="w-full text-center bg-transparent font-satoshi font-bold text-sm outline-none" readonly>
+            <button class="w-8 h-full flex items-center justify-center font-bold text-forest-deepest">+</button>
+          </div>
+          <button class="w-[40px] h-[40px] shrink-0 bg-forest-deep rounded-full flex items-center justify-center text-white btn-pop shadow-md shadow-forest-deep/20">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ MEET YOUR FARMER ============ -->
+  <section class="max-w-[1280px] mx-auto px-5 py-12 fade-in">
+    <div class="bg-forest-deepest rounded-[40px] overflow-hidden flex flex-col md:flex-row items-center relative shadow-xl">
+      <!-- Image side -->
+      <div class="w-full md:w-5/12 h-[400px] md:h-[500px] relative">
+        <img src="https://www.figma.com/api/mcp/asset/182058f8-71eb-4780-831d-8a3392275d44" class="absolute inset-0 w-full h-full object-cover" alt="Santhosh Kumar" />
+        <div class="absolute inset-0 bg-gradient-to-r from-transparent to-forest-deepest hidden md:block"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-forest-deepest to-transparent md:hidden"></div>
+      </div>
+      
+      <!-- Content side -->
+      <div class="w-full md:w-7/12 p-10 md:p-16 text-white relative z-10">
+        <div class="flex flex-wrap items-center gap-4 mb-6">
+          <span class="bg-[#AAF771] text-[#377200] font-manrope font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-md">Organic Farmer</span>
+          <span class="text-white/80 font-manrope font-medium flex items-center gap-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+            Palakkad, Kerala
+          </span>
+          <span class="text-[#AAF771] font-manrope font-bold flex items-center gap-1">
+            ★ 4.9 <span class="text-white/60 font-medium ml-1">(120 Happy Customers)</span>
+          </span>
+        </div>
+
+        <h2 class="font-jakarta font-bold text-4xl md:text-5xl mb-3">Santhosh Kumar</h2>
+        <p class="font-manrope text-white/70 font-medium mb-8">12 Years Farming</p>
+
+        <blockquote class="font-satoshi text-2xl md:text-3xl font-medium leading-[1.3] text-peach mb-10 italic">
+          "I believe vegetables taste best when harvested only after customers reserve them. It respects the earth and the food."
+        </blockquote>
+
+        <div class="flex items-center gap-4">
+          <button class="btn-pop bg-[#AAF771] text-forest-deepest font-manrope font-bold text-sm px-6 py-3 rounded-full">
+            View Farm
+          </button>
+          <button class="btn-pop bg-white/10 text-white border border-white/20 font-manrope font-bold text-sm px-6 py-3 rounded-full flex items-center gap-2">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M4 4l12 6-12 6z"/></svg> Watch Story
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HARVEST TIMELINE ============ -->
+  <section class="bg-white py-16 lg:py-24 fade-in">
+    <div class="max-w-[800px] mx-auto px-5">
+      <div class="text-center mb-16">
+        <h2 class="font-jakarta font-bold text-forest-deepest text-3xl md:text-[36px] mb-2">Harvest Timeline</h2>
+        <p class="font-manrope text-[#71717A] text-lg">Follow the journey from reserve to table.</p>
+      </div>
+
+      <div class="relative border-l-2 border-[#E5E7EB] ml-4 md:ml-[50%] md:border-l-0">
+        <!-- Vertical Line for Desktop -->
+        <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-[#E5E7EB] -translate-x-1/2"></div>
+        
+        <!-- Step 1 -->
+        <div class="relative pl-8 md:pl-0 mb-12 flex flex-col md:flex-row items-center group">
+          <div class="md:w-1/2 md:pr-12 md:text-right w-full mb-2 md:mb-0">
+            <h3 class="font-satoshi font-bold text-xl text-forest-deepest">Pre-orders Open</h3>
+            <p class="font-manrope text-[#71717A] text-sm">Monday</p>
+          </div>
+          <div class="absolute left-[-9px] md:left-1/2 top-1 md:top-1/2 md:-translate-y-1/2 md:-translate-x-1/2 w-5 h-5 rounded-full bg-[#AAF771] border-4 border-white shadow-sm z-10 transition-transform group-hover:scale-125"></div>
+          <div class="md:w-1/2 md:pl-12 w-full hidden md:block">
+            <p class="font-manrope text-[#71717A] text-sm">Customers reserve their produce while it is still growing.</p>
+          </div>
+        </div>
+        
+        <!-- Step 2 -->
+        <div class="relative pl-8 md:pl-0 mb-12 flex flex-col md:flex-row-reverse items-center group">
+          <div class="md:w-1/2 md:pl-12 md:text-left w-full mb-2 md:mb-0">
+            <h3 class="font-satoshi font-bold text-xl text-forest-deepest">Orders Close</h3>
+            <p class="font-manrope text-[#71717A] text-sm">Wednesday</p>
+          </div>
+          <div class="absolute left-[-9px] md:left-1/2 top-1 md:top-1/2 md:-translate-y-1/2 md:-translate-x-1/2 w-5 h-5 rounded-full bg-[#F0701E] border-4 border-white shadow-sm z-10 transition-transform group-hover:scale-125"></div>
+          <div class="md:w-1/2 md:pr-12 md:text-right w-full hidden md:block">
+            <p class="font-manrope text-[#71717A] text-sm">We compile the list so farmers know exactly what to pick.</p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="relative pl-8 md:pl-0 mb-12 flex flex-col md:flex-row items-center group">
+          <div class="md:w-1/2 md:pr-12 md:text-right w-full mb-2 md:mb-0">
+            <h3 class="font-satoshi font-bold text-xl text-forest-deepest">Harvest Begins</h3>
+            <p class="font-manrope text-[#71717A] text-sm">Thursday Morning</p>
+          </div>
+          <div class="absolute left-[-9px] md:left-1/2 top-1 md:top-1/2 md:-translate-y-1/2 md:-translate-x-1/2 w-5 h-5 rounded-full bg-forest-deepest border-4 border-white shadow-sm z-10 transition-transform group-hover:scale-125"></div>
+          <div class="md:w-1/2 md:pl-12 w-full hidden md:block">
+            <p class="font-manrope text-[#71717A] text-sm">Farmers head to the fields at dawn to pick your food.</p>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="relative pl-8 md:pl-0 mb-12 flex flex-col md:flex-row-reverse items-center group">
+          <div class="md:w-1/2 md:pl-12 md:text-left w-full mb-2 md:mb-0">
+            <h3 class="font-satoshi font-bold text-xl text-forest-deepest">Packing</h3>
+            <p class="font-manrope text-[#71717A] text-sm">Thursday Afternoon</p>
+          </div>
+          <div class="absolute left-[-9px] md:left-1/2 top-1 md:top-1/2 md:-translate-y-1/2 md:-translate-x-1/2 w-5 h-5 rounded-full bg-[#CCE59D] border-4 border-white shadow-sm z-10 transition-transform group-hover:scale-125"></div>
+          <div class="md:w-1/2 md:pr-12 md:text-right w-full hidden md:block">
+            <p class="font-manrope text-[#71717A] text-sm">Produce is carefully boxed without unnecessary plastics.</p>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="relative pl-8 md:pl-0 flex flex-col md:flex-row items-center group">
+          <div class="md:w-1/2 md:pr-12 md:text-right w-full mb-2 md:mb-0">
+            <h3 class="font-satoshi font-bold text-xl text-forest-deepest">Delivered Fresh</h3>
+            <p class="font-manrope text-[#71717A] text-sm">Friday Morning</p>
+          </div>
+          <div class="absolute left-[-9px] md:left-1/2 top-1 md:top-1/2 md:-translate-y-1/2 md:-translate-x-1/2 w-5 h-5 rounded-full bg-[#005D31] border-4 border-white shadow-sm z-10 transition-transform group-hover:scale-125"></div>
+          <div class="md:w-1/2 md:pl-12 w-full hidden md:block">
+            <p class="font-manrope text-[#71717A] text-sm">Directly to your doorstep, skipping the cold storage.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CUSTOMER REVIEWS ============ -->
+  <section class="max-w-[1280px] mx-auto px-5 py-16 fade-in">
+    <div class="text-center mb-12">
+      <h2 class="font-jakarta font-bold text-forest-deepest text-3xl md:text-[36px] mb-2">Customer Reviews</h2>
+      <div class="flex justify-center items-center gap-2 mb-2">
+        <span class="text-[#F0701E] text-2xl">★★★★★</span>
+        <span class="font-satoshi font-bold text-xl text-forest-deepest">4.9/5</span>
+      </div>
+      <p class="font-manrope text-[#71717A] text-sm">Based on 120 verified reservations</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Review 1 -->
+      <div class="bg-white p-8 rounded-3xl shadow-sm border border-black/5 card-hover flex flex-col">
+        <span class="text-[#F0701E] tracking-widest text-lg mb-4">★★★★★</span>
+        <p class="font-satoshi font-medium text-lg text-forest-deepest mb-8 leading-snug flex-1">"The vegetables stayed fresh for nearly a week. You can immediately tell it hasn't been sitting in a fridge for days."</p>
+        <div class="flex items-center gap-3 mt-auto">
+          <div class="w-10 h-10 rounded-full bg-[#E5E7EB] flex items-center justify-center font-bold text-forest-deepest">A</div>
+          <div>
+            <p class="font-satoshi font-bold text-sm text-forest-deepest">Anjali R.</p>
+            <p class="font-manrope text-xs text-[#71717A]">Kochi, Kerala</p>
+          </div>
+        </div>
+      </div>
+      <!-- Review 2 -->
+      <div class="bg-white p-8 rounded-3xl shadow-sm border border-black/5 card-hover flex flex-col">
+        <span class="text-[#F0701E] tracking-widest text-lg mb-4">★★★★★</span>
+        <p class="font-satoshi font-medium text-lg text-forest-deepest mb-8 leading-snug flex-1">"Absolutely love the ginger from Santhosh. The aroma is incredible compared to supermarket finds."</p>
+        <div class="flex items-center gap-3 mt-auto">
+          <div class="w-10 h-10 rounded-full bg-[#E5E7EB] flex items-center justify-center font-bold text-forest-deepest">R</div>
+          <div>
+            <p class="font-satoshi font-bold text-sm text-forest-deepest">Rahul M.</p>
+            <p class="font-manrope text-xs text-[#71717A]">Trivandrum, Kerala</p>
+          </div>
+        </div>
+      </div>
+      <!-- Review 3 -->
+      <div class="bg-white p-8 rounded-3xl shadow-sm border border-black/5 card-hover flex flex-col">
+        <span class="text-[#F0701E] tracking-widest text-lg mb-4">★★★★★</span>
+        <p class="font-satoshi font-medium text-lg text-forest-deepest mb-8 leading-snug flex-1">"The pre-order model makes so much sense. I love knowing I'm supporting a farmer directly with zero waste."</p>
+        <div class="flex items-center gap-3 mt-auto">
+          <div class="w-10 h-10 rounded-full bg-[#E5E7EB] flex items-center justify-center font-bold text-forest-deepest">S</div>
+          <div>
+            <p class="font-satoshi font-bold text-sm text-forest-deepest">Sneha V.</p>
+            <p class="font-manrope text-xs text-[#71717A]">Calicut, Kerala</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SIMILAR PRODUCTS ============ -->
+  <section class="max-w-[1536px] mx-auto px-5 py-16 lg:py-24 fade-in">
+    <div class="flex items-center justify-between mb-10 max-w-[1280px] mx-auto">
+      <h2 class="font-jakarta font-bold text-forest-deepest text-2xl md:text-3xl">Similar Fresh Picks</h2>
+    </div>
+
+    <!-- Scroll container -->
+    <div class="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-8 no-scrollbar max-w-[1280px] mx-auto">
+      <!-- Similar 1 -->
+      <div class="snap-start shrink-0 w-[240px] bg-white rounded-2xl p-3 shadow-sm border border-black/5 card-hover flex flex-col">
+        <div class="w-full h-[180px] rounded-xl bg-[#F6F6F6] mb-4 flex items-center justify-center p-2 text-[80px]">🍯</div>
+        <h3 class="font-satoshi font-bold text-forest-deepest text-lg mb-1">Raw Honey</h3>
+        <p class="font-satoshi font-black text-forest-deepest mb-3">₹ 350</p>
+        <div class="mt-auto">
+          <button class="w-full bg-[#F4F3F1] text-forest-deepest font-manrope font-bold text-sm rounded-full py-2.5 hover:bg-forest-deepest hover:text-white transition btn-pop">
+            View Details
+          </button>
+        </div>
+      </div>
+      <!-- Similar 2 -->
+      <div class="snap-start shrink-0 w-[240px] bg-white rounded-2xl p-3 shadow-sm border border-black/5 card-hover flex flex-col">
+        <div class="w-full h-[180px] rounded-xl bg-[#F6F6F6] mb-4 flex items-center justify-center p-2 text-[80px]">🍌</div>
+        <h3 class="font-satoshi font-bold text-forest-deepest text-lg mb-1">Nendran Bananas</h3>
+        <p class="font-satoshi font-black text-forest-deepest mb-3">₹ 80</p>
+        <div class="mt-auto">
+          <button class="w-full bg-[#F4F3F1] text-forest-deepest font-manrope font-bold text-sm rounded-full py-2.5 hover:bg-forest-deepest hover:text-white transition btn-pop">
+            View Details
+          </button>
+        </div>
+      </div>
+      <!-- Similar 3 -->
+      <div class="snap-start shrink-0 w-[240px] bg-white rounded-2xl p-3 shadow-sm border border-black/5 card-hover flex flex-col">
+        <div class="w-full h-[180px] rounded-xl bg-[#F6F6F6] mb-4 flex items-center justify-center p-2 text-[80px]">🥬</div>
+        <h3 class="font-satoshi font-bold text-forest-deepest text-lg mb-1">Fresh Spinach</h3>
+        <p class="font-satoshi font-black text-forest-deepest mb-3">₹ 40</p>
+        <div class="mt-auto">
+          <button class="w-full bg-[#F4F3F1] text-forest-deepest font-manrope font-bold text-sm rounded-full py-2.5 hover:bg-forest-deepest hover:text-white transition btn-pop">
+            View Details
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-[#F5F5F4] border-t border-black/5 pt-12 pb-28 md:pb-12">
+    <div class="max-w-[1536px] mx-auto px-5 flex flex-col gap-12">
+      <div class="grid md:grid-cols-4 gap-8">
+        <div class="flex flex-col gap-3">
+          <p class="font-manrope font-bold text-[#022C22] text-lg">Greenhouse</p>
+          <p class="font-manrope text-[#71717A] text-sm leading-relaxed">
+            Connecting discerning consumers with dedicated local farmers. Experience transparency in every bite.
+          </p>
+        </div>
+        <div class="flex flex-col gap-4">
+          <p class="font-manrope font-bold text-forest-green text-sm">Marketplace</p>
+          <ul class="flex flex-col gap-2 font-manrope text-[#71717A] text-sm">
+            <li><a href="index.html#fresh-picks" class="hover:text-forest-deep">Fresh Picks</a></li>
+            <li><a href="index.html#farmers" class="hover:text-forest-deep">Our Farmers</a></li>
+            <li><a href="#" class="hover:text-forest-deep">Sustainability Report</a></li>
+          </ul>
+        </div>
+        <div class="flex flex-col gap-4">
+          <p class="font-manrope font-bold text-forest-green text-sm">Legal</p>
+          <ul class="flex flex-col gap-2 font-manrope text-[#71717A] text-sm">
+            <li><a href="#" class="hover:text-forest-deep">Farmer Terms</a></li>
+            <li><a href="#" class="hover:text-forest-deep">Privacy Policy</a></li>
+            <li><a href="#" class="hover:text-forest-deep">Contact Support</a></li>
+          </ul>
+        </div>
+        <div class="flex flex-col gap-4">
+          <p class="font-manrope font-bold text-forest-green text-sm">Newsletter</p>
+          <form class="flex gap-2" onsubmit="event.preventDefault(); this.reset(); this.querySelector('input').placeholder='Thanks for subscribing!';">
+            <input type="email" required placeholder="Your email"
+                   class="flex-1 bg-white rounded-lg px-3 py-2.5 text-xs font-manrope text-[#6B7280] outline-none border border-black/5" />
+            <button type="submit" class="bg-forest-deep rounded-lg p-2.5 shrink-0 btn-pop" aria-label="Subscribe">
+              <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+      <div class="border-t border-black/5 pt-8 text-center">
+        <p class="font-manrope text-[#71717A] text-base">© 2024 The Digital Greenhouse. Cultivating a fresher future.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ STICKY BOTTOM BAR (Mobile Only) ============ -->
+  <div class="md:hidden fixed bottom-0 left-0 w-full bg-white border-t border-black/10 px-5 py-4 z-50 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+    <div class="flex items-center justify-between gap-4">
+      <div class="flex flex-col">
+        <p class="font-satoshi font-bold text-forest-deepest text-sm">Fresh Nadan Inji</p>
+        <p class="font-satoshi font-black text-forest-deepest text-xl">₹200</p>
+      </div>
+      <button class="flex-1 bg-forest-deep text-white font-manrope font-bold text-sm h-12 rounded-full shadow-lg flex items-center justify-center btn-pop" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+        Reserve Now
+      </button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    // Gallery Logic
+    const mainImg = document.getElementById('main-image');
+    const thumbBtns = document.querySelectorAll('.thumb-btn');
+
+    thumbBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Reset borders
+        thumbBtns.forEach(b => {
+          b.classList.remove('border-forest-deep');
+          b.classList.add('border-transparent', 'opacity-60');
+        });
+        // Set active
+        btn.classList.add('border-forest-deep');
+        btn.classList.remove('border-transparent', 'opacity-60');
+        // Change image
+        mainImg.src = btn.getAttribute('data-src');
+      });
+    });
+
+    // Quantity Selector Logic
+    const qtyInput = document.getElementById('qty-input');
+    const qtyMinus = document.getElementById('qty-minus');
+    const qtyPlus = document.getElementById('qty-plus');
+
+    qtyMinus.addEventListener('click', () => {
+      let val = parseInt(qtyInput.value);
+      if(val > 1) qtyInput.value = val - 1;
+    });
+    qtyPlus.addEventListener('click', () => {
+      let val = parseInt(qtyInput.value);
+      if(val < 10) qtyInput.value = val + 1;
+    });
+
+    // Intersection Observer for Fade-ins
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
