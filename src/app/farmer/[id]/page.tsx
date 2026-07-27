@@ -5,7 +5,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProductCard from "@/components/ProductCard";
 
-export default function FarmerProfilePage({ params }: { params: { id: string } }) {
+export default async function FarmerProfilePage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   // Mock data for the farmer (Santhosh)
   const farmer = {
     name: "Santhosh Kumar",
